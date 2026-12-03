@@ -1,12 +1,9 @@
 name: Check results files
 
 on:
+  # Every pull request, not just ones touching results: this check is required to merge,
+  # and a required check that never runs would leave other pull requests waiting forever.
   pull_request:
-    paths:
-      - "docs/data/**"
-      - "bench/validate.py"
-      - "bench/common.py"
-      - "requirements.txt"
   push:
     branches: [main]
     paths:

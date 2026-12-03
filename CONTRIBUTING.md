@@ -74,7 +74,7 @@ If a file for your chip and memory already exists, still send yours and say so i
 
 ## How results are checked
 
-Every pull request that changes `docs/data/` runs an automatic check. You can run the same check before you push:
+Every pull request runs an automatic check of the results files, and it must pass before the pull request can be merged. You can run the same check before you push:
 
 ```bash
 python bench/validate.py
