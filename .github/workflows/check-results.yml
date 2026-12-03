@@ -1,0 +1,31 @@
+name: Check results files
+
+on:
+  pull_request:
+    paths:
+      - "docs/data/**"
+      - "bench/validate.py"
+      - "bench/common.py"
+      - "requirements.txt"
+  push:
+    branches: [main]
+    paths:
+      - "docs/data/**"
+      - "bench/validate.py"
+      - "bench/common.py"
+      - "requirements.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      # The validator uses only the standard library, so no packages are installed.
+      - name: Validate docs/data
+        run: python3 bench/validate.py

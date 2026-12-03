@@ -74,7 +74,8 @@ Open a pull request with your new `docs/data/*.json` file. Results from other ch
 ## Layout
 
 ```
-bench/      export.py, speed.py, accuracy.py, common.py
+bench/      export.py, speed.py, accuracy.py, validate.py, common.py
+.github/    the check that validates results files in pull requests
 docs/       the static site (index.html, app.js, style.css)
 docs/data/  one JSON file per machine, plus index.json and published.json
 ```

@@ -74,13 +74,28 @@ If a file for your chip and memory already exists, still send yours and say so i
 
 ## How results are checked
 
-Before merging, a maintainer checks that:
+Every pull request that changes `docs/data/` runs an automatic check. You can run the same check before you push:
 
-- the file has all 55 speed rows (11 backends × 5 sizes), or says which ones are missing and why
-- speeds fall in a sensible order: for example, 16-bit Core ML on the GPU should beat PyTorch on the CPU
-- if accuracy is included, PyTorch scores are within 0.3 mAP of [Ultralytics' published numbers](https://docs.ultralytics.com/models/yolo26/)
+```bash
+python bench/validate.py
+```
 
-Results that fail a check aren't rejected outright; we'll ask about the setup and suggest a rerun.
+**Errors fail the check** and need fixing before a merge:
+
+- a file that isn't valid JSON, or is missing the machine, software or speed fields
+- impossible values, such as a 90th percentile below the median, or mAP50-95 above mAP50
+- duplicate rows, or a backend or model the benchmark doesn't produce
+- a file name that doesn't match its chip and memory
+- `docs/data/index.json` not listing exactly the results files present
+
+**Warnings don't fail the check,** but a maintainer will ask about them:
+
+- fewer than all 55 speed rows (11 backends × 5 sizes)
+- speeds in a surprising order: for example, 16-bit Core ML on the GPU not beating PyTorch on the CPU
+- package versions that differ from the pins in `requirements.txt`
+- PyTorch accuracy more than 0.3 mAP from [Ultralytics' published numbers](https://docs.ultralytics.com/models/yolo26/)
+
+Results with warnings aren't rejected outright; we'll ask about the setup and may suggest a rerun.
 
 ## Fixing the scripts or the site
 
