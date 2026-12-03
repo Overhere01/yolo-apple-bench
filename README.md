@@ -61,7 +61,7 @@ python -m http.server 8000 --directory docs
 
 ## Add your results
 
-Open a pull request with your new `docs/data/*.json` file. Results from other chips (M1 to M5, base, Pro, Max, Ultra) are especially welcome.
+Open a pull request with your new `docs/data/*.json` file. Results from other chips (M1 to M5, base, Pro, Max, Ultra) are especially welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to get comparable numbers and what to include.
 
 ## Method
 
