@@ -77,4 +77,8 @@ docs/       the static site (index.html, app.js, style.css)
 docs/data/  one JSON file per machine, plus index.json and published.json
 ```
 
-YOLO26 models and weights are from [Ultralytics](https://github.com/ultralytics/ultralytics) and are licensed under AGPL-3.0.
+## License
+
+The scripts, site and results in this repo are released under the [MIT License](LICENSE).
+
+YOLO26 models and weights are from [Ultralytics](https://github.com/ultralytics/ultralytics) and are licensed separately under AGPL-3.0. They are downloaded at run time and not included here.
