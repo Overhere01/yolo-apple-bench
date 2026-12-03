@@ -20,9 +20,9 @@ import re
 import sys
 from pathlib import Path
 
-from common import DATA_DIR, ROOT, SIZES, machine_slug
+from common import DATA_DIR, ROOT, SIZES, SPECIAL_FILES, machine_slug
 
-SPECIAL = {"index.json", "published.json"}
+SPECIAL = SPECIAL_FILES
 FORMATS_SPEED = {
     "pytorch-fp32": {"mps", "cpu"},
     "pytorch-fp16": {"mps"},
@@ -98,7 +98,7 @@ def check_file(path: Path, rep: Report, published: dict, pins: dict) -> None:
         for pkg, want in pins.items():
             got = sw.get(pkg)
             if isinstance(got, str) and got != want:
-                rep.warn(name, f"{pkg} {got} differs from the pinned {want}; results may not compare")
+                rep.warn(name, f"{pkg} {got} differs from the pinned {want}; the site will label these results as unpinned")
 
     if "updated" in d and not (isinstance(d["updated"], str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", d["updated"])):
         rep.error(name, "updated must be a YYYY-MM-DD date")
@@ -213,6 +213,17 @@ def check_index(rep: Report) -> None:
         rep.error("index.json", "lists a file more than once")
 
 
+def check_pins(rep: Report, pins: dict) -> None:
+    """The site labels unpinned results using docs/data/benchmark.json, so it must match requirements.txt."""
+    try:
+        site_pins = json.loads((DATA_DIR / "benchmark.json").read_text())["pins"]
+    except (OSError, KeyError, TypeError, json.JSONDecodeError) as e:
+        rep.error("benchmark.json", f"not readable or missing 'pins': {e}")
+        return
+    if site_pins != pins:
+        rep.error("benchmark.json", f"pins {json.dumps(site_pins)} don't match requirements.txt {json.dumps(pins)}")
+
+
 def annotate(kind: str, file: str, msg: str) -> str:
     """Format for GitHub Actions annotations when running in CI, plain text otherwise."""
     rel = f"docs/data/{file}"
@@ -234,6 +245,7 @@ def main(argv: list[str]) -> int:
     for p in files:
         check_file(p, rep, published, pins)
     check_index(rep)
+    check_pins(rep, pins)
 
     for file, msg in rep.warnings:
         print(annotate("warning", file, msg))

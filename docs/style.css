@@ -83,6 +83,16 @@ select {
   border: 1px solid var(--ring); border-radius: 8px; padding: 6px 10px; max-width: 100%;
 }
 .meta { color: var(--muted); font-size: 13px; }
+.pin-note {
+  margin: 12px 0 0; max-width: 72ch; padding: 10px 12px 10px 36px; position: relative;
+  background: var(--surface); border: 1px solid var(--ring); border-left: 3px solid #fab219; border-radius: 8px;
+  color: var(--ink-2); font-size: 14px;
+}
+.pin-note::before {
+  content: "!"; position: absolute; left: 12px; top: 11px; width: 16px; height: 16px; border-radius: 50%;
+  background: #fab219; color: #0b0b0b; font: 700 11px/16px var(--font); text-align: center;
+}
+.pin-note strong { color: var(--ink); }
 
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
 .tile { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 16px; }

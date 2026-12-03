@@ -28,7 +28,7 @@ The site has the full tables and an interactive speed-vs-accuracy chart.
 
 Needs an Apple Silicon Mac on macOS 14 or newer, with Python 3.11, 3.12 or 3.13.
 
-`requirements.txt` pins Ultralytics 8.4.226, PyTorch 2.15.0 and coremltools 9.0, so results from different Macs are comparable. Changing a pin starts a new benchmark version: the reference Mac is rerun and the change is noted here.
+`requirements.txt` pins Ultralytics 8.4.226, PyTorch 2.15.0 and coremltools 9.0, so results from different Macs are comparable. Changing a pin starts a new benchmark version: the reference Mac is rerun and the change is noted here. The same pins are in `docs/data/benchmark.json`, which the site uses to label results run with other versions; the results check fails if the two files disagree.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
@@ -77,7 +77,7 @@ Open a pull request with your new `docs/data/*.json` file. Results from other ch
 bench/      export.py, speed.py, accuracy.py, validate.py, common.py
 .github/    the check that validates results files in pull requests
 docs/       the static site (index.html, app.js, style.css)
-docs/data/  one JSON file per machine, plus index.json and published.json
+docs/data/  one JSON file per machine, plus index.json, published.json and benchmark.json (the pins)
 ```
 
 ## License

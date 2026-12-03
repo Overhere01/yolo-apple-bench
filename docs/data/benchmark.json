@@ -1,0 +1,8 @@
+{
+  "note": "The package versions this benchmark pins. Must match requirements.txt; bench/validate.py checks that they do.",
+  "pins": {
+    "ultralytics": "8.4.226",
+    "torch": "2.15.0",
+    "coremltools": "9.0"
+  }
+}

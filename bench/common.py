@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 MODELS = ROOT / "models"
 DATA_DIR = ROOT / "docs" / "data"
 SIZES = ["n", "s", "m", "l", "x"]
+# Files in docs/data/ that are not one machine's results.
+SPECIAL_FILES = {"index.json", "published.json", "benchmark.json"}
 IMGSZ = 640
 
 
@@ -98,7 +100,7 @@ def save_result(info: dict, result: dict) -> Path:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     p = result_file(info)
     p.write_text(json.dumps(result, indent=2) + "\n")
-    files = sorted(f.name for f in DATA_DIR.glob("*.json") if f.name not in ("index.json", "published.json"))
+    files = sorted(f.name for f in DATA_DIR.glob("*.json") if f.name not in SPECIAL_FILES)
     (DATA_DIR / "index.json").write_text(json.dumps({"machines": files}, indent=2) + "\n")
     return p
 

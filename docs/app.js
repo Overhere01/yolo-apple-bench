@@ -52,7 +52,17 @@ const fmtMs = (v) => (v < 10 ? v.toFixed(2) : v < 100 ? v.toFixed(1) : v.toFixed
 const fmtFps = (ms) => Math.round(1000 / ms).toLocaleString();
 const pct = (v) => (v * 100).toFixed(1);
 
-let state = { data: null, published: null, unit: "ms" };
+let state = { data: null, published: null, pins: {}, unit: "ms" };
+
+const PKG_NAMES = { ultralytics: "Ultralytics", torch: "PyTorch", coremltools: "coremltools" };
+
+// Packages whose version in this results file differs from the benchmark's pins.
+function unpinned(d) {
+  const sw = d.software || {};
+  return Object.entries(state.pins)
+    .filter(([pkg, want]) => sw[pkg] && sw[pkg] !== want)
+    .map(([pkg, want]) => ({ pkg, got: sw[pkg], want }));
+}
 
 function speed(d, format, device, model) {
   return d.speed.find((r) => r.format === format && r.device === device && r.model === model);
@@ -309,6 +319,16 @@ function renderMeta(d) {
   $("#machine-meta").textContent = [mi.identifier, mi.cores, `macOS ${mi.macos}`, d.updated && `updated ${d.updated}`].filter(Boolean).join(" · ");
   const sw = d.software || {};
   $("#software").textContent = `Python ${sw.python} · Ultralytics ${sw.ultralytics} · PyTorch ${sw.torch} · coremltools ${sw.coremltools}`;
+
+  const note = $("#pin-note");
+  const diffs = unpinned(d);
+  note.hidden = diffs.length === 0;
+  if (diffs.length) {
+    const list = diffs.map((x) => `${PKG_NAMES[x.pkg] || x.pkg} ${x.got} (pinned ${x.want})`).join(", ");
+    note.replaceChildren(
+      el("strong", { text: "Unpinned versions." }),
+      ` This machine ran ${list}. Its numbers may not compare directly with machines on the pinned versions.`);
+  }
 }
 
 function renderAll() {
@@ -327,14 +347,19 @@ async function loadMachine(file) {
 }
 
 async function init() {
-  const [index, published] = await Promise.all([
+  const [index, published, bench] = await Promise.all([
     fetch("data/index.json").then((r) => r.json()),
     fetch("data/published.json").then((r) => r.json()).catch(() => null),
+    fetch("data/benchmark.json").then((r) => r.json()).catch(() => null),
   ]);
   state.published = published;
+  state.pins = bench?.pins || {};
   const sel = $("#machine");
   const machines = await Promise.all(index.machines.map(async (f) => ({ f, d: await (await fetch(`data/${f}`)).json() })));
-  for (const { f, d } of machines) sel.append(el("option", { value: f, text: `${d.machine.name} · ${d.machine.chip} · ${d.machine.memory_gb} GB` }));
+  for (const { f, d } of machines) {
+    const label = `${d.machine.name} · ${d.machine.chip} · ${d.machine.memory_gb} GB${unpinned(d).length ? " · unpinned versions" : ""}`;
+    sel.append(el("option", { value: f, text: label }));
+  }
   sel.addEventListener("change", () => loadMachine(sel.value));
   state.data = machines[0].d;
   renderAll();

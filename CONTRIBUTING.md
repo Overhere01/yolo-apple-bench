@@ -20,7 +20,7 @@ The benchmark is only useful if runs are comparable, so please:
 - **Use macOS 14 or newer and Python 3.11, 3.12 or 3.13** in a fresh virtual environment. The pinned PyTorch has no build for older macOS or Python 3.10, and coremltools has none for Python 3.14 yet.
 - **Install the pinned versions** from `requirements.txt` exactly. Speed depends on the software as well as the chip, so everyone runs the same Ultralytics, PyTorch and coremltools. The scripts record every version in your results file, so there's nothing to write down.
 
-If the pinned versions won't install on your Mac, run with newer ones and say so in your pull request. We'll keep those results apart from the rest.
+If the pinned versions won't install on your Mac, run with newer ones and say so in your pull request. The site labels those results as "unpinned versions" and shows which packages differ, so readers know they may not compare directly.
 
 ## Run the benchmark
 
@@ -87,12 +87,13 @@ python bench/validate.py
 - duplicate rows, or a backend or model the benchmark doesn't produce
 - a file name that doesn't match its chip and memory
 - `docs/data/index.json` not listing exactly the results files present
+- the pins in `docs/data/benchmark.json` not matching `requirements.txt`
 
 **Warnings don't fail the check,** but a maintainer will ask about them:
 
 - fewer than all 55 speed rows (11 backends × 5 sizes)
 - speeds in a surprising order: for example, 16-bit Core ML on the GPU not beating PyTorch on the CPU
-- package versions that differ from the pins in `requirements.txt`
+- package versions that differ from the pins in `requirements.txt` (the site labels these results as unpinned)
 - PyTorch accuracy more than 0.3 mAP from [Ultralytics' published numbers](https://docs.ultralytics.com/models/yolo26/)
 
 Results with warnings aren't rejected outright; we'll ask about the setup and may suggest a rerun.
