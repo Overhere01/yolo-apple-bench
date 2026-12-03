@@ -26,7 +26,9 @@ The site has the full tables and an interactive speed-vs-accuracy chart.
 
 ## Run it on your Mac
 
-Needs Python 3.10+ on Apple Silicon.
+Needs an Apple Silicon Mac on macOS 14 or newer, with Python 3.11, 3.12 or 3.13.
+
+`requirements.txt` pins Ultralytics 8.4.226, PyTorch 2.15.0 and coremltools 9.0, so results from different Macs are comparable. Changing a pin starts a new benchmark version: the reference Mac is rerun and the change is noted here.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate

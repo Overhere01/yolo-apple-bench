@@ -17,7 +17,10 @@ The benchmark is only useful if runs are comparable, so please:
 - **Plug the Mac in** and turn **Low Power Mode off** (System Settings → Battery).
 - **Close other apps,** especially browsers, video calls and anything using the GPU.
 - **Let the Mac cool down** if it has just been working hard.
-- **Use Python 3.10 or newer** in a fresh virtual environment. The scripts record every package version in your results file, so there's nothing to write down.
+- **Use macOS 14 or newer and Python 3.11, 3.12 or 3.13** in a fresh virtual environment. The pinned PyTorch has no build for older macOS or Python 3.10, and coremltools has none for Python 3.14 yet.
+- **Install the pinned versions** from `requirements.txt` exactly. Speed depends on the software as well as the chip, so everyone runs the same Ultralytics, PyTorch and coremltools. The scripts record every version in your results file, so there's nothing to write down.
+
+If the pinned versions won't install on your Mac, run with newer ones and say so in your pull request. We'll keep those results apart from the rest.
 
 ## Run the benchmark
 

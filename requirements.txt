@@ -1,2 +1,5 @@
-ultralytics>=8.4.226
-coremltools>=9.0
+# Pinned so results from different Macs are comparable.
+# Changing these starts a new benchmark version: rerun the reference Mac and note it in the README.
+ultralytics==8.4.226
+torch==2.15.0
+coremltools==9.0
