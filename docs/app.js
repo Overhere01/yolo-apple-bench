@@ -52,7 +52,7 @@ const fmtMs = (v) => (v < 10 ? v.toFixed(2) : v < 100 ? v.toFixed(1) : v.toFixed
 const fmtFps = (ms) => Math.round(1000 / ms).toLocaleString();
 const pct = (v) => (v * 100).toFixed(1);
 
-let state = { data: null, published: null, pins: {}, unit: "ms" };
+let state = { data: null, published: null, pins: {}, unit: "ms", fps: 30 };
 
 const PKG_NAMES = { ultralytics: "Ultralytics", torch: "PyTorch", coremltools: "coremltools" };
 
@@ -223,6 +223,79 @@ function renderFrontier(d) {
   }
 }
 
+// ---------- choosing a backend ----------
+// Three situations, each tied to one backend. Every number shown is read from the selected machine's results.
+const CHOICES = [
+  {
+    title: "Shipping a Mac or iPhone app",
+    pick: "Core ML, 16-bit, automatic hardware",
+    format: "coreml-fp16", device: "ALL",
+    why: (d, get) => {
+      const cm = get("coreml-fp16", "ALL", "yolo26x"), pt = get("pytorch-fp32", "mps", "yolo26x");
+      const fastest = Math.min(...d.speed.filter((r) => r.model === "yolo26x").map((r) => r.median_ms));
+      if (!cm) return "";
+      const lead = cm <= fastest * 1.02 ? "The fastest option here" : `Within ${Math.round((cm / fastest - 1) * 100)}% of the fastest option here`;
+      return `${lead}: yolo26x takes ${fmtMs(cm)} ms${pt ? `, ${(pt / cm).toFixed(1)}× faster than PyTorch at 32-bit` : ""}. Core ML picks the GPU or Neural Engine for you.`;
+    },
+    code: (s) => `yolo export model=yolo26${s}.pt format=coreml quantize=16\n\n// Swift\nlet config = MLModelConfiguration()\nconfig.computeUnits = .all\nlet model = try yolo26${s}(configuration: config)`,
+    how: "Export once, then add the .mlpackage to your Xcode project.",
+  },
+  {
+    title: "GPU busy, or battery matters",
+    pick: "Core ML, 16-bit, Neural Engine",
+    format: "coreml-fp16", device: "CPU_AND_NE",
+    why: (d, get) => {
+      const ne = get("coreml-fp16", "CPU_AND_NE", "yolo26x"), all = get("coreml-fp16", "ALL", "yolo26x");
+      const ne32 = get("coreml-fp32", "CPU_AND_NE", "yolo26n"), ne16 = get("coreml-fp16", "CPU_AND_NE", "yolo26n");
+      const parts = ["Leaves the GPU free for games, video or AR."];
+      if (ne && all) parts.push(`yolo26x is ${ne > all ? `${Math.round((ne / all - 1) * 100)}% slower than automatic` : "as fast as automatic"} here.`);
+      if (ne32 && ne16) parts.push(`It needs the 16-bit model: at 32-bit, yolo26n takes ${fmtMs(ne32)} ms instead of ${fmtMs(ne16)} ms.`);
+      return parts.join(" ");
+    },
+    code: (s) => `yolo export model=yolo26${s}.pt format=coreml quantize=16\n\n// Swift (iOS 16 or macOS 13 and later)\nlet config = MLModelConfiguration()\nconfig.computeUnits = .cpuAndNeuralEngine\nlet model = try yolo26${s}(configuration: config)`,
+    how: "Same export as above; only the compute-units setting changes.",
+  },
+  {
+    title: "Prototyping in Python",
+    pick: "PyTorch on the GPU, 16-bit",
+    format: "pytorch-fp16", device: "mps",
+    why: (d, get) => {
+      const h = get("pytorch-fp16", "mps", "yolo26x"), f = get("pytorch-fp32", "mps", "yolo26x");
+      const speed = h && f ? `${(f / h).toFixed(1)}× faster than 32-bit for yolo26x. ` : "";
+      return `${speed}Stay in PyTorch rather than Core ML in Python: Ultralytics' Core ML path added about 13 ms per image in a one-off test on an M5 Pro.`;
+    },
+    code: (s) => `yolo predict model=yolo26${s}.pt source=video.mp4 device=mps quantize=16`,
+    how: "quantize=16 runs the model at 16-bit on the Mac's GPU.",
+  },
+];
+
+function renderChoosing(d) {
+  const box = $("#choices");
+  const get = (f, dev, s) => speed(d, f, dev, s)?.median_ms;
+  const budget = 1000 / state.fps;
+  box.replaceChildren(...CHOICES.map((c) => {
+    const times = SIZES.map((m) => ({ m, ms: get(c.format, c.device, m) }));
+    if (times.every((t) => t.ms == null)) return el("div", { class: "choice" }, el("h3", { text: c.title }), el("p", { class: "why", text: "No results for this backend on this machine." }));
+    const fits = times.filter((t) => t.ms != null && t.ms <= budget);
+    const largest = fits.at(-1);
+    const fitText = !fits.length ? `No size fits ${state.fps} fps (${fmtMs(budget)} ms a frame) on this machine.`
+      : fits.length === SIZES.length ? `Every size fits ${state.fps} fps (${fmtMs(budget)} ms a frame).`
+      : `Up to ${largest.m} fits ${state.fps} fps (${fmtMs(budget)} ms a frame).`;
+    const sizes = el("ul", { class: "sizes", "aria-label": `Model time per size, ${c.pick}` },
+      ...times.map((t) => el("li", { class: t.ms != null && t.ms <= budget ? "ok" : "", title: t.ms != null ? `${t.m}: ${fmtMs(t.ms)} ms` : `${t.m}: no result` },
+        el("b", { text: short(t.m) }), t.ms != null ? `${fmtMs(t.ms)} ms` : "–")));
+    const size = short((largest || times[0]).m);
+    return el("div", { class: "choice" },
+      el("h3", { text: c.title }),
+      el("p", { class: "pick", text: c.pick }),
+      el("p", { class: "why", text: c.why(d, get) }),
+      sizes,
+      el("p", { class: "fit" }, el("strong", { text: fitText })),
+      el("pre", {}, el("code", { text: c.code(size) })),
+      el("p", { class: "how", text: c.how }));
+  }));
+}
+
 // ---------- speed table ----------
 function renderSpeed(d) {
   const t = $("#speed-table");
@@ -336,6 +409,7 @@ function renderAll() {
   renderMeta(d);
   renderTiles(d);
   renderFrontier(d);
+  renderChoosing(d);
   renderSpeed(d);
   renderAccuracy(d);
   renderFindings(d);
@@ -364,11 +438,19 @@ async function init() {
   state.data = machines[0].d;
   renderAll();
 
-  document.querySelectorAll(".seg button").forEach((b) =>
+  const unitButtons = document.querySelectorAll(".seg button[data-unit]");
+  unitButtons.forEach((b) =>
     b.addEventListener("click", () => {
       state.unit = b.dataset.unit;
-      document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      unitButtons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       renderSpeed(state.data);
+    }));
+  const fpsButtons = document.querySelectorAll(".seg button[data-fps]");
+  fpsButtons.forEach((b) =>
+    b.addEventListener("click", () => {
+      state.fps = Number(b.dataset.fps);
+      fpsButtons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      renderChoosing(state.data);
     }));
 
   let raf;

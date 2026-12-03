@@ -35,6 +35,19 @@
       </div>
     </section>
 
+    <section class="card" aria-labelledby="choose-title">
+      <div class="card-head">
+        <h2 id="choose-title">Choosing a backend</h2>
+        <p class="sub">What to use for three common situations, with the model sizes that fit a frame-rate target on this machine. Times are model only: decoding, resizing and reading boxes back add to them, so leave headroom.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Frame-rate target">
+        <button type="button" data-fps="30" aria-pressed="true">30 fps</button>
+        <button type="button" data-fps="60" aria-pressed="false">60 fps</button>
+        <button type="button" data-fps="120" aria-pressed="false">120 fps</button>
+      </div>
+      <div class="choices" id="choices"></div>
+    </section>
+
     <section class="card">
       <div class="card-head">
         <h2>Model time by backend</h2>

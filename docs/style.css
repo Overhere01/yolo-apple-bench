@@ -142,6 +142,21 @@ select {
 }
 .seg button[aria-pressed="true"] { background: var(--wash); color: var(--ink); font-weight: 600; }
 
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.choice { border: 1px solid var(--ring); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.choice h3 { margin: 0; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.choice .pick { margin: 0; font-size: 17px; font-weight: 600; }
+.choice .why { margin: 0; color: var(--ink-2); font-size: 14px; }
+.choice .fit { margin: 0; font-size: 14px; }
+.choice .fit strong { font-variant-numeric: tabular-nums; }
+.sizes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.sizes li { border-radius: 6px; padding: 4px 2px; text-align: center; font-size: 12px; background: var(--wash); color: var(--muted); }
+.sizes li b { display: block; font-size: 13px; color: var(--ink-2); font-weight: 600; }
+.sizes li.ok { background: var(--bar); color: var(--ink); }
+.sizes li.ok b { color: var(--ink); }
+.choice pre { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--wash); overflow-x: auto; font: 12.5px/1.5 var(--mono); color: var(--ink); }
+.choice .how { margin: 0; color: var(--muted); font-size: 12px; }
+
 .table-scroll { overflow-x: auto; margin: 0 -4px; padding: 0 4px; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
