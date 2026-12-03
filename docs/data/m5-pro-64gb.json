@@ -1,0 +1,581 @@
+{
+  "machine": {
+    "name": "MacBook Pro",
+    "identifier": "Mac17,9",
+    "chip": "Apple M5 Pro",
+    "cores": "18 (6 Super and 12 Performance)",
+    "memory_gb": 64,
+    "macos": "26.6"
+  },
+  "software": {
+    "python": "3.12.16",
+    "ultralytics": "8.4.226",
+    "torch": "2.15.0",
+    "coremltools": "9.0"
+  },
+  "speed": [
+    {
+      "model": "yolo26n",
+      "format": "pytorch-fp32",
+      "device": "mps",
+      "median_ms": 2.97,
+      "p90_ms": 3.354,
+      "runs": 200
+    },
+    {
+      "model": "yolo26n",
+      "format": "pytorch-fp16",
+      "device": "mps",
+      "median_ms": 3.123,
+      "p90_ms": 3.804,
+      "runs": 200
+    },
+    {
+      "model": "yolo26n",
+      "format": "pytorch-fp32",
+      "device": "cpu",
+      "median_ms": 36.005,
+      "p90_ms": 38.717,
+      "runs": 200
+    },
+    {
+      "model": "yolo26n",
+      "format": "coreml-fp32",
+      "device": "ALL",
+      "median_ms": 2.501,
+      "p90_ms": 2.917,
+      "runs": 200
+    },
+    {
+      "model": "yolo26n",
+      "format": "coreml-fp32",
+      "device": "CPU_AND_NE",
+      "median_ms": 12.664,
+      "p90_ms": 12.991,
+      "runs": 200
+    },
+    {
+      "model": "yolo26n",
+      "format": "coreml-fp32",
+      "device": "CPU_AND_GPU",
+      "median_ms": 2.493,
+      "p90_ms": 2.925,
+      "runs": 200
+    },
+    {
+      "model": "yolo26n",
+      "format": "coreml-fp32",
+      "device": "CPU_ONLY",
+      "median_ms": 12.581,
+      "p90_ms": 12.929,
+      "runs": 200
+    },
+    {
+      "model": "yolo26n",
+      "format": "coreml-fp16",
+      "device": "ALL",
+      "median_ms": 1.82,
+      "p90_ms": 2.261,
+      "runs": 200
+    },
+    {
+      "model": "yolo26n",
+      "format": "coreml-fp16",
+      "device": "CPU_AND_NE",
+      "median_ms": 2.129,
+      "p90_ms": 2.26,
+      "runs": 200
+    },
+    {
+      "model": "yolo26n",
+      "format": "coreml-fp16",
+      "device": "CPU_AND_GPU",
+      "median_ms": 1.821,
+      "p90_ms": 2.219,
+      "runs": 200
+    },
+    {
+      "model": "yolo26n",
+      "format": "coreml-fp16",
+      "device": "CPU_ONLY",
+      "median_ms": 8.083,
+      "p90_ms": 8.344,
+      "runs": 200
+    },
+    {
+      "model": "yolo26s",
+      "format": "pytorch-fp32",
+      "device": "mps",
+      "median_ms": 6.635,
+      "p90_ms": 6.979,
+      "runs": 200
+    },
+    {
+      "model": "yolo26s",
+      "format": "pytorch-fp16",
+      "device": "mps",
+      "median_ms": 4.043,
+      "p90_ms": 4.634,
+      "runs": 200
+    },
+    {
+      "model": "yolo26s",
+      "format": "pytorch-fp32",
+      "device": "cpu",
+      "median_ms": 74.8,
+      "p90_ms": 76.976,
+      "runs": 200
+    },
+    {
+      "model": "yolo26s",
+      "format": "coreml-fp32",
+      "device": "ALL",
+      "median_ms": 5.064,
+      "p90_ms": 5.373,
+      "runs": 200
+    },
+    {
+      "model": "yolo26s",
+      "format": "coreml-fp32",
+      "device": "CPU_AND_NE",
+      "median_ms": 31.748,
+      "p90_ms": 35.161,
+      "runs": 200
+    },
+    {
+      "model": "yolo26s",
+      "format": "coreml-fp32",
+      "device": "CPU_AND_GPU",
+      "median_ms": 5.545,
+      "p90_ms": 6.135,
+      "runs": 200
+    },
+    {
+      "model": "yolo26s",
+      "format": "coreml-fp32",
+      "device": "CPU_ONLY",
+      "median_ms": 30.71,
+      "p90_ms": 32.013,
+      "runs": 200
+    },
+    {
+      "model": "yolo26s",
+      "format": "coreml-fp16",
+      "device": "ALL",
+      "median_ms": 2.924,
+      "p90_ms": 3.079,
+      "runs": 200
+    },
+    {
+      "model": "yolo26s",
+      "format": "coreml-fp16",
+      "device": "CPU_AND_NE",
+      "median_ms": 3.535,
+      "p90_ms": 3.629,
+      "runs": 200
+    },
+    {
+      "model": "yolo26s",
+      "format": "coreml-fp16",
+      "device": "CPU_AND_GPU",
+      "median_ms": 2.979,
+      "p90_ms": 3.303,
+      "runs": 200
+    },
+    {
+      "model": "yolo26s",
+      "format": "coreml-fp16",
+      "device": "CPU_ONLY",
+      "median_ms": 17.224,
+      "p90_ms": 17.571,
+      "runs": 200
+    },
+    {
+      "model": "yolo26m",
+      "format": "pytorch-fp32",
+      "device": "mps",
+      "median_ms": 14.95,
+      "p90_ms": 15.357,
+      "runs": 200
+    },
+    {
+      "model": "yolo26m",
+      "format": "pytorch-fp16",
+      "device": "mps",
+      "median_ms": 7.262,
+      "p90_ms": 7.83,
+      "runs": 200
+    },
+    {
+      "model": "yolo26m",
+      "format": "pytorch-fp32",
+      "device": "cpu",
+      "median_ms": 162.268,
+      "p90_ms": 164.882,
+      "runs": 200
+    },
+    {
+      "model": "yolo26m",
+      "format": "coreml-fp32",
+      "device": "ALL",
+      "median_ms": 12.306,
+      "p90_ms": 12.787,
+      "runs": 200
+    },
+    {
+      "model": "yolo26m",
+      "format": "coreml-fp32",
+      "device": "CPU_AND_NE",
+      "median_ms": 86.577,
+      "p90_ms": 90.875,
+      "runs": 200
+    },
+    {
+      "model": "yolo26m",
+      "format": "coreml-fp32",
+      "device": "CPU_AND_GPU",
+      "median_ms": 12.029,
+      "p90_ms": 12.481,
+      "runs": 200
+    },
+    {
+      "model": "yolo26m",
+      "format": "coreml-fp32",
+      "device": "CPU_ONLY",
+      "median_ms": 87.045,
+      "p90_ms": 90.505,
+      "runs": 200
+    },
+    {
+      "model": "yolo26m",
+      "format": "coreml-fp16",
+      "device": "ALL",
+      "median_ms": 5.462,
+      "p90_ms": 6.046,
+      "runs": 200
+    },
+    {
+      "model": "yolo26m",
+      "format": "coreml-fp16",
+      "device": "CPU_AND_NE",
+      "median_ms": 8.73,
+      "p90_ms": 9.011,
+      "runs": 200
+    },
+    {
+      "model": "yolo26m",
+      "format": "coreml-fp16",
+      "device": "CPU_AND_GPU",
+      "median_ms": 5.372,
+      "p90_ms": 6.068,
+      "runs": 200
+    },
+    {
+      "model": "yolo26m",
+      "format": "coreml-fp16",
+      "device": "CPU_ONLY",
+      "median_ms": 40.59,
+      "p90_ms": 43.067,
+      "runs": 200
+    },
+    {
+      "model": "yolo26l",
+      "format": "pytorch-fp32",
+      "device": "mps",
+      "median_ms": 18.087,
+      "p90_ms": 18.43,
+      "runs": 200
+    },
+    {
+      "model": "yolo26l",
+      "format": "pytorch-fp16",
+      "device": "mps",
+      "median_ms": 9.379,
+      "p90_ms": 9.408,
+      "runs": 200
+    },
+    {
+      "model": "yolo26l",
+      "format": "pytorch-fp32",
+      "device": "cpu",
+      "median_ms": 199.406,
+      "p90_ms": 206.207,
+      "runs": 200
+    },
+    {
+      "model": "yolo26l",
+      "format": "coreml-fp32",
+      "device": "ALL",
+      "median_ms": 14.488,
+      "p90_ms": 14.653,
+      "runs": 200
+    },
+    {
+      "model": "yolo26l",
+      "format": "coreml-fp32",
+      "device": "CPU_AND_NE",
+      "median_ms": 98.664,
+      "p90_ms": 102.883,
+      "runs": 200
+    },
+    {
+      "model": "yolo26l",
+      "format": "coreml-fp32",
+      "device": "CPU_AND_GPU",
+      "median_ms": 14.606,
+      "p90_ms": 15.0,
+      "runs": 200
+    },
+    {
+      "model": "yolo26l",
+      "format": "coreml-fp32",
+      "device": "CPU_ONLY",
+      "median_ms": 100.951,
+      "p90_ms": 105.642,
+      "runs": 200
+    },
+    {
+      "model": "yolo26l",
+      "format": "coreml-fp16",
+      "device": "ALL",
+      "median_ms": 6.535,
+      "p90_ms": 6.591,
+      "runs": 200
+    },
+    {
+      "model": "yolo26l",
+      "format": "coreml-fp16",
+      "device": "CPU_AND_NE",
+      "median_ms": 9.902,
+      "p90_ms": 9.946,
+      "runs": 200
+    },
+    {
+      "model": "yolo26l",
+      "format": "coreml-fp16",
+      "device": "CPU_AND_GPU",
+      "median_ms": 6.57,
+      "p90_ms": 6.676,
+      "runs": 200
+    },
+    {
+      "model": "yolo26l",
+      "format": "coreml-fp16",
+      "device": "CPU_ONLY",
+      "median_ms": 48.156,
+      "p90_ms": 48.896,
+      "runs": 200
+    },
+    {
+      "model": "yolo26x",
+      "format": "pytorch-fp32",
+      "device": "mps",
+      "median_ms": 34.137,
+      "p90_ms": 34.517,
+      "runs": 200
+    },
+    {
+      "model": "yolo26x",
+      "format": "pytorch-fp16",
+      "device": "mps",
+      "median_ms": 15.61,
+      "p90_ms": 15.764,
+      "runs": 200
+    },
+    {
+      "model": "yolo26x",
+      "format": "pytorch-fp32",
+      "device": "cpu",
+      "median_ms": 335.374,
+      "p90_ms": 345.112,
+      "runs": 200
+    },
+    {
+      "model": "yolo26x",
+      "format": "coreml-fp32",
+      "device": "ALL",
+      "median_ms": 28.496,
+      "p90_ms": 28.748,
+      "runs": 200
+    },
+    {
+      "model": "yolo26x",
+      "format": "coreml-fp32",
+      "device": "CPU_AND_NE",
+      "median_ms": 208.343,
+      "p90_ms": 215.91,
+      "runs": 200
+    },
+    {
+      "model": "yolo26x",
+      "format": "coreml-fp32",
+      "device": "CPU_AND_GPU",
+      "median_ms": 28.549,
+      "p90_ms": 29.146,
+      "runs": 200
+    },
+    {
+      "model": "yolo26x",
+      "format": "coreml-fp32",
+      "device": "CPU_ONLY",
+      "median_ms": 209.927,
+      "p90_ms": 218.855,
+      "runs": 200
+    },
+    {
+      "model": "yolo26x",
+      "format": "coreml-fp16",
+      "device": "ALL",
+      "median_ms": 11.857,
+      "p90_ms": 11.954,
+      "runs": 200
+    },
+    {
+      "model": "yolo26x",
+      "format": "coreml-fp16",
+      "device": "CPU_AND_NE",
+      "median_ms": 19.865,
+      "p90_ms": 20.488,
+      "runs": 200
+    },
+    {
+      "model": "yolo26x",
+      "format": "coreml-fp16",
+      "device": "CPU_AND_GPU",
+      "median_ms": 11.862,
+      "p90_ms": 11.993,
+      "runs": 200
+    },
+    {
+      "model": "yolo26x",
+      "format": "coreml-fp16",
+      "device": "CPU_ONLY",
+      "median_ms": 96.852,
+      "p90_ms": 100.251,
+      "runs": 200
+    }
+  ],
+  "accuracy": [
+    {
+      "model": "yolo26n",
+      "format": "pytorch-fp32",
+      "map50_95": 0.4082,
+      "map50": 0.5686,
+      "images": 5000,
+      "minutes": 0.8
+    },
+    {
+      "model": "yolo26n",
+      "format": "coreml-fp32",
+      "map50_95": 0.4089,
+      "map50": 0.5684,
+      "images": 5000,
+      "minutes": 1.7
+    },
+    {
+      "model": "yolo26n",
+      "format": "coreml-fp16",
+      "map50_95": 0.4087,
+      "map50": 0.568,
+      "images": 5000,
+      "minutes": 0.8
+    },
+    {
+      "model": "yolo26s",
+      "format": "pytorch-fp32",
+      "map50_95": 0.4861,
+      "map50": 0.6576,
+      "images": 5000,
+      "minutes": 0.8
+    },
+    {
+      "model": "yolo26s",
+      "format": "coreml-fp32",
+      "map50_95": 0.4852,
+      "map50": 0.6552,
+      "images": 5000,
+      "minutes": 4.0
+    },
+    {
+      "model": "yolo26s",
+      "format": "coreml-fp16",
+      "map50_95": 0.4848,
+      "map50": 0.655,
+      "images": 5000,
+      "minutes": 0.9
+    },
+    {
+      "model": "yolo26m",
+      "format": "pytorch-fp32",
+      "map50_95": 0.5309,
+      "map50": 0.7067,
+      "images": 5000,
+      "minutes": 1.4
+    },
+    {
+      "model": "yolo26m",
+      "format": "coreml-fp32",
+      "map50_95": 0.5323,
+      "map50": 0.7075,
+      "images": 5000,
+      "minutes": 9.3
+    },
+    {
+      "model": "yolo26m",
+      "format": "coreml-fp16",
+      "map50_95": 0.5317,
+      "map50": 0.7072,
+      "images": 5000,
+      "minutes": 1.3
+    },
+    {
+      "model": "yolo26l",
+      "format": "pytorch-fp32",
+      "map50_95": 0.5507,
+      "map50": 0.7262,
+      "images": 5000,
+      "minutes": 1.7
+    },
+    {
+      "model": "yolo26l",
+      "format": "coreml-fp32",
+      "map50_95": 0.549,
+      "map50": 0.7231,
+      "images": 5000,
+      "minutes": 11.4
+    },
+    {
+      "model": "yolo26l",
+      "format": "coreml-fp16",
+      "map50_95": 0.5484,
+      "map50": 0.7233,
+      "images": 5000,
+      "minutes": 1.5
+    },
+    {
+      "model": "yolo26x",
+      "format": "pytorch-fp32",
+      "map50_95": 0.5748,
+      "map50": 0.7498,
+      "images": 5000,
+      "minutes": 3.2
+    },
+    {
+      "model": "yolo26x",
+      "format": "coreml-fp32",
+      "map50_95": 0.5748,
+      "map50": 0.7485,
+      "images": 5000,
+      "minutes": 22.7
+    },
+    {
+      "model": "yolo26x",
+      "format": "coreml-fp16",
+      "map50_95": 0.5742,
+      "map50": 0.7484,
+      "images": 5000,
+      "minutes": 2.3
+    }
+  ],
+  "updated": "2026-12-02"
+}

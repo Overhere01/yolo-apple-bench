@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YOLO26 on Apple Silicon</title>
+  <meta name="description" content="Speed and accuracy of every YOLO26 model size on Apple Silicon, across PyTorch (MPS, CPU) and Core ML (GPU, Neural Engine, CPU) at 32-bit and 16-bit precision.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="viz-root">
+    <header class="masthead">
+      <p class="eyebrow">Benchmark</p>
+      <h1>YOLO26 on Apple Silicon</h1>
+      <p class="lede">How fast and how accurate is every YOLO26 model size on a Mac, through PyTorch and through Core ML, on the GPU, the Neural Engine and the CPU? Every number here comes from the scripts in this repo.</p>
+      <div class="controls">
+        <label for="machine">Machine</label>
+        <select id="machine"></select>
+        <span id="machine-meta" class="meta"></span>
+      </div>
+    </header>
+
+    <section class="tiles" id="tiles" aria-label="Headline results"></section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Speed vs accuracy</h2>
+        <p class="sub">Each line runs from yolo26n (left, fastest) to yolo26x (right, most accurate). Up and to the left is better. Model time only, 640×640 input, median of 200 runs. The time axis is logarithmic.</p>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="chart-wrap">
+        <svg id="frontier" role="img" aria-labelledby="frontier-title"><title id="frontier-title">COCO mAP50-95 against model time for each backend</title></svg>
+        <div class="tooltip" id="tooltip" hidden></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Model time by backend</h2>
+        <p class="sub">Median milliseconds per 640×640 image, model only (no image decoding or post-processing). The fastest backend for each size is marked. Bars are scaled within each column.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Units">
+        <button type="button" data-unit="ms" aria-pressed="true">Milliseconds</button>
+        <button type="button" data-unit="fps" aria-pressed="false">Frames per second</button>
+      </div>
+      <div class="table-scroll"><table id="speed-table"></table></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Accuracy on COCO val2017</h2>
+        <p class="sub">mAP50-95 on all 5,000 validation images at 640 px. "Published" is Ultralytics' own figure; the other columns were measured on this machine.</p>
+      </div>
+      <div class="table-scroll"><table id="acc-table"></table></div>
+    </section>
+
+    <section class="card prose">
+      <h2>Findings</h2>
+      <ul id="findings"></ul>
+    </section>
+
+    <section class="card prose">
+      <h2>Method</h2>
+      <ul>
+        <li><strong>Models.</strong> Official YOLO26 weights from Ultralytics, exported to Core ML with <code>format=coreml</code> (32-bit) and <code>half=True</code> (16-bit), 640×640, batch 1.</li>
+        <li><strong>Speed.</strong> Model call only. PyTorch: the fused model on a 640×640 tensor, synchronised after each call on the GPU. Core ML: <code>MLModel.predict</code> on a 640×640 image with each compute-unit setting. 20 warm-up runs, then the median and 90th percentile of 200 timed runs.</li>
+        <li><strong>Accuracy.</strong> <code>yolo val</code> on COCO val2017 (5,000 images), default confidence and IoU thresholds, default NMS head.</li>
+        <li><strong>Caveat.</strong> End-to-end time in a real app also includes decoding the image, resizing it and reading the boxes back. Ultralytics' own Core ML path adds about 13 ms of conversion per image on top of the model time shown here.</li>
+      </ul>
+      <h2>Add your Mac</h2>
+      <p>Run the scripts on your machine and open a pull request with the new file in <code>docs/data/</code>. The repository's <code>README.md</code> has the three commands.</p>
+    </section>
+
+    <footer class="foot">
+      <span id="software"></span>
+    </footer>
+  </main>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

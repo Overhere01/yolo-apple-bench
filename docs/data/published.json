@@ -1,0 +1,11 @@
+{
+  "source": "https://docs.ultralytics.com/models/yolo26/",
+  "note": "Ultralytics' published COCO val mAP50-95 at 640 px, default (NMS) head.",
+  "map50_95": {
+    "yolo26n": 0.409,
+    "yolo26s": 0.486,
+    "yolo26m": 0.531,
+    "yolo26l": 0.550,
+    "yolo26x": 0.575
+  }
+}
