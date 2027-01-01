@@ -7,6 +7,33 @@ How fast and how accurate is every [YOLO26](https://docs.ultralytics.com/models/
 
 and publishes the results as a static site in [`docs/`](docs/), ready for GitHub Pages.
 
+**[See the results](https://overhere01.github.io/yolo-apple-bench/)** in your browser, with nothing to install.
+
+## In plain terms
+
+YOLO26 is a family of AI models that look at a picture and point out the things in it: a person here, a dog there. It
+comes in five sizes. Small ones are quick but miss more; large ones are more accurate but slower. A Mac can also run
+each one in several ways, and the choice makes a big difference to speed.
+
+This project works like a car magazine's road test. It puts every size through the same tests, in each of those ways,
+and publishes the results so you can pick the right one.
+
+1. **It gets the models ready.** It downloads each size and makes versions in Apple's own format, including a lighter
+   one that stores its numbers with fewer digits, a bit like writing 3.14 instead of 3.14159.
+2. **It times them.** Each setup gets some practice runs to warm up and then 200 timed ones. The result is the middle
+   time, so one unusually slow run doesn't spoil it.
+3. **It marks their work.** Each model looks at the same 5,000 photos, where people have already labeled what's there,
+   and gets a score for how well its answers match.
+4. **It shows the results** on a web page, with a chart of speed against accuracy. People with other Macs can add
+   theirs.
+
+**What it found on one Mac, an M5 Pro:** the lighter version in Apple's format, run on the graphics chip, was the
+fastest at every size and lost almost no accuracy. With the largest model, that took about 12 thousandths of a second
+per picture, against about a third of a second for the original version on the Mac's main processor.
+
+Two things to keep in mind. These times cover only the model's own thinking, and a real app also has to load each
+picture and use the answer, so it will be slower. And other Macs will give different numbers.
+
 ## Results on an M5 Pro (64 GB)
 
 | Model | Fastest backend | Model time | COCO mAP50-95 (Core ML 16-bit) |
